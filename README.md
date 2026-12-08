@@ -53,6 +53,9 @@ The API runs at:
 
     http://127.0.0.1:5000
 
+If port 5000 is already in use (on macOS, AirPlay Receiver uses it), run
+`flask --app app run --port 5001` instead and change the port in the examples.
+
 The SQLite database is created and seeded automatically the first time the
 application starts.
 
@@ -136,6 +139,8 @@ Stop the development server, then run:
 The tests verify:
 
 - Successful and failed login
+- Unknown usernames take the same login path as real ones
+- Bad input returns 400 instead of crashing
 - JWT requirement
 - Current-user lookup
 - Customer account isolation
